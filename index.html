@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Startup Framework Horizontal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["DM Sans", "sans-serif"],
+            },
+            colors: {
+              "deep-purple": "#2F1893",
+              "bright-purple": "#482BE7",
+              "accent-green": "#25DAC5",
+              "accent-pink": "#E93A7D",
+              "accent-blue": "#1DA1F2",
+              "dark-overlay": "rgba(47, 24, 147, 0.8)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* HORIZONTAL SLIDER SETUP */
+      html,
+      body {
+        overflow: hidden; /* Lock the main window scroll */
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        font-family: "DM Sans", sans-serif;
+        background-color: #000; /* Fallback */
+      }
+
+      #slider-container {
+        display: flex;
+        width: 1100vw; /* 11 pages * 100vw */
+        height: 100%;
+        transition: transform 0.6s cubic-bezier(0.645, 0.045, 0.355, 1); /* Smooth 'swipe' easing */
+      }
+
+      .slide-page {
+        width: 100vw;
+        height: 100%;
+        flex-shrink: 0;
+        overflow-y: auto; /* Allow internal scrolling if content is too tall for screen */
+        position: relative;
+      }
+
+      /* BACKGROUNDS */
+      .bg-hero-1 {
+        background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+      .bg-water {
+        background-image: url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+      .bg-blur-water {
+        background-image: url("https://images.unsplash.com/photo-1437482078695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+      .bg-landscape {
+        background-image: url("https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+      .bg-door {
+        background-image: url("https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80");
+        background-size: cover;
+        background-position: center;
+      }
+
+      .purple-overlay {
+        background: rgba(47, 24, 147, 0.85);
+      }
+      .purple-overlay-strong {
+        background: rgba(47, 24, 147, 0.95);
+      }
+      .blue-overlay {
+        background: rgba(29, 78, 216, 0.7);
+        mix-blend-mode: multiply;
+      }
+
+      /* Mobile Menu */
+      #mobile-menu {
+        transition: all 0.3s ease-in-out;
+      }
+
+      /* Conditional Menu Visibility Class (Hidden by default, shown by JS on Page 1) */
+      .menu-hidden {
+        display: none !important;
+      }
+
+      @media (min-width: 768px) {
+        /* Ensure desktop menu stays hidden when not on page 1 */
+        .menu-hidden.md\:flex {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="text-white">
+    <!-- FIXED NAVIGATION (Stays on top of slider) -->
+    <!-- Added id 'main-nav' and class 'menu-hidden' for JS control -->
+    <nav
+      id="main-nav"
+      class="fixed top-0 left-0 right-0 z-50 w-full max-w-7xl mx-auto px-6 py-8 flex justify-center items-center text-sm font-medium pointer-events-none transition-opacity duration-300 menu-hidden"
+    >
+      <!-- Pointer events auto allows clicking links, none on container lets clicks pass through to slider if needed -->
+      <div class="pointer-events-auto hidden md:flex items-center space-x-10">
+        <div class="flex space-x-8">
+          <!-- Data-target attributes map to the Page Index (0-10) -->
+          <a
+            href="#"
+            onclick="goToSlide(0)"
+            class="text-white opacity-60 hover:opacity-100 transition"
+            >Home</a
+          >
+          <a
+            href="#"
+            onclick="goToSlide(2)"
+            class="text-white opacity-80 hover:opacity-100 transition"
+            >Features</a
+          >
+          <a
+            href="#"
+            onclick="goToSlide(9)"
+            class="text-white opacity-80 hover:opacity-100 transition"
+            >Pricing</a
+          >
+          <a
+            href="#"
+            onclick="goToSlide(10)"
+            class="text-white opacity-80 hover:opacity-100 transition"
+            >Blog</a
+          >
+        </div>
+        <div class="flex space-x-6 text-gray-300 border-l border-white/20 pl-8">
+          <a href="#" class="hover:text-white"
+            ><i class="fab fa-dribbble"></i
+          ></a>
+          <a href="#" class="hover:text-white"
+            ><i class="fab fa-behance"></i
+          ></a>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button (This button should remain visible for accessibility even if the desktop menu is hidden) -->
+      <button
+        id="mobile-menu-btn"
+        class="pointer-events-auto md:hidden text-2xl absolute right-6 z-50 focus:outline-none"
+      >
+        <i class="fas fa-bars"></i>
+      </button>
+    </nav>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-deep-purple z-40 transform translate-x-full md:hidden flex flex-col items-center justify-center space-y-8 text-xl font-bold opacity-0 pointer-events-none"
+    >
+      <a
+        href="#"
+        onclick="goToSlide(0); toggleMobileMenu()"
+        class="hover:text-accent-green"
+        >Home</a
+      >
+      <a
+        href="#"
+        onclick="goToSlide(2); toggleMobileMenu()"
+        class="hover:text-accent-green"
+        >Features</a
+      >
+      <a
+        href="#"
+        onclick="goToSlide(9); toggleMobileMenu()"
+        class="hover:text-accent-green"
+        >Pricing</a
+      >
+      <a
+        href="#"
+        onclick="goToSlide(10); toggleMobileMenu()"
+        class="hover:text-accent-green"
+        >Blog</a
+      >
+    </div>
+
+    <!-- MAIN SLIDER CONTAINER -->
+    <div id="slider-container">
+      <!-- PAGE 1: HERO -->
+      <section class="slide-page bg-hero-1 flex flex-col relative">
+        <div
+          class="absolute inset-0 purple-overlay mix-blend-multiply opacity-80"
+        ></div>
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-purple-900/50 to-purple-900/20"
+        ></div>
+
+        <div
+          class="relative z-10 flex-grow flex flex-col justify-center items-center text-center px-4"
+        >
+          <h3 class="text-lg mb-4 font-medium tracking-wide">Startup 3</h3>
+          <h1
+            class="text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight"
+          >
+            Forget About Code
+          </h1>
+          <p
+            class="max-w-2xl text-lg md:text-xl text-gray-200 mb-10 leading-relaxed"
+          >
+            Startup Framework gives you complete freedom over your creative
+            process — you don't have to think about any technical aspects. There
+            are no limits and absolutely no coding.
+          </p>
+          <!-- Visual dots (non-functional/decoration per design) -->
+          <div class="flex space-x-3 mb-10">
+            <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+            <div class="w-2.5 h-2.5 border border-gray-400 rounded-full"></div>
+            <div class="w-2.5 h-2.5 border border-gray-400 rounded-full"></div>
+            <div class="w-2.5 h-2.5 border border-gray-400 rounded-full"></div>
+            <div class="w-2.5 h-2.5 border border-gray-400 rounded-full"></div>
+          </div>
+          <button
+            class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-4 px-10 rounded-full transition shadow-lg transform hover:-translate-y-1"
+          >
+            Create an Account
+          </button>
+        </div>
+      </section>
+
+      <!-- PAGE 2: CONTENT BLOCK -->
+      <section
+        class="slide-page bg-water flex items-center justify-center relative"
+      >
+        <div class="absolute inset-0 purple-overlay-strong opacity-90"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center px-6">
+          <span
+            class="text-xs font-bold tracking-widest uppercase mb-4 block text-gray-300"
+            >Free Sample</span
+          >
+          <h2 class="text-4xl md:text-5xl font-bold mb-8">
+            Powerful Generator and Free Figma Sources
+          </h2>
+          <p class="text-lg text-gray-300 leading-relaxed">
+            Startup Framework contains components and complex blocks which can
+            easily be integrated into almost any design. All of the components
+            are made in the same style, and can easily be integrated into
+            projects, allowing you to create hundreds of solutions.
+          </p>
+        </div>
+      </section>
+
+      <!-- PAGE 3: FEATURES -->
+      <section class="slide-page bg-deep-purple flex relative overflow-hidden">
+        <div
+          class="absolute inset-0 opacity-50 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+        ></div>
+        <div class="flex flex-col md:flex-row w-full h-full">
+          <!-- Image Side -->
+          <div
+            class="w-full md:w-1/2 relative min-h-[40vh] md:h-full bg-gray-100 flex items-center justify-center overflow-hidden"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80"
+              alt="Laptop"
+              class="object-cover w-full h-full absolute inset-0"
+            />
+            <div class="absolute inset-0 bg-black/10"></div>
+          </div>
+          <!-- Text Side -->
+          <div
+            class="w-full md:w-1/2 flex flex-col justify-center px-8 md:px-20 py-10 relative z-10 bg-gradient-to-br from-[#2F1893] to-[#482BE7]"
+          >
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+              We Create Something New
+            </h2>
+            <p class="text-gray-300 mb-12 leading-relaxed">
+              We have created a new product that will help designers, developers
+              and companies create websites for their startups quickly and
+              easily.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <i class="far fa-copy text-3xl mb-4 text-white"></i>
+                <h4 class="text-xs font-bold uppercase tracking-wider mb-2">
+                  30 New Feature Pages
+                </h4>
+                <p class="text-sm text-gray-400">
+                  Startup Framework contains components and complex blocks which
+                  can easily.
+                </p>
+              </div>
+              <div>
+                <i class="far fa-gem text-3xl mb-4 text-white"></i>
+                <h4 class="text-xs font-bold uppercase tracking-wider mb-2">
+                  Useful Symbol Components
+                </h4>
+                <p class="text-sm text-gray-400">
+                  Samples will show you the feeling on how to play around using
+                  the components.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: LOGIN / SIGNUP -->
+      <section
+        class="slide-page bg-blur-water flex items-center justify-center relative"
+      >
+        <div class="absolute inset-0 purple-overlay-strong opacity-80"></div>
+        <div
+          class="relative z-10 container mx-auto px-6 flex flex-col md:flex-row items-center justify-between"
+        >
+          <div class="w-full md:w-5/12 mb-12 md:mb-0 text-left">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+              We solve digital problems with an outstanding creative flare
+            </h2>
+            <p class="text-gray-300 leading-relaxed">
+              We have created a new product that will help designers, developers
+              and companies create websites for their startups quickly and
+              easily.
+            </p>
+          </div>
+          <div
+            class="w-full md:w-5/12 bg-white rounded-lg shadow-2xl overflow-hidden"
+          >
+            <div class="flex border-b border-gray-200">
+              <button
+                class="flex-1 py-5 text-center text-gray-900 font-bold text-sm tracking-wider border-b-2 border-gray-900"
+              >
+                SIGN UP
+              </button>
+              <button
+                class="flex-1 py-5 text-center text-gray-400 font-bold text-sm tracking-wider hover:text-gray-600"
+              >
+                LOGIN
+              </button>
+            </div>
+            <div class="p-8 md:p-10">
+              <form>
+                <input
+                  type="email"
+                  placeholder="Your email"
+                  class="w-full p-4 mb-4 border border-gray-300 rounded-full text-gray-800 placeholder-gray-400 focus:outline-none focus:border-purple-600 transition"
+                />
+                <input
+                  type="password"
+                  placeholder="Your password"
+                  class="w-full p-4 mb-6 border border-gray-300 rounded-full text-gray-800 placeholder-gray-400 focus:outline-none focus:border-purple-600 transition"
+                />
+                <button
+                  type="button"
+                  class="w-full bg-accent-green hover:bg-teal-400 text-white font-bold py-4 rounded-full transition mb-4 shadow-md"
+                >
+                  Create an Account
+                </button>
+                <div class="text-center text-gray-400 text-sm mb-4">or</div>
+                <button
+                  type="button"
+                  class="w-full bg-accent-blue hover:bg-blue-400 text-white font-bold py-4 rounded-full transition shadow-md"
+                >
+                  Login via Twitter
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: TESTIMONIALS (4 Clients) -->
+      <section class="slide-page bg-[#1E0E62] flex items-center justify-center">
+        <div class="container mx-auto px-6 py-20">
+          <h2 class="text-3xl md:text-4xl font-bold mb-16 text-left">
+            Our Happy Clients
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Client 1 -->
+            <div
+              class="border border-white/10 p-6 md:p-8 rounded-xl hover:bg-white/5 transition duration-300 flex items-start space-x-6"
+            >
+              <img
+                src="https://randomuser.me/api/portraits/men/32.jpg"
+                alt="User"
+                class="w-16 h-16 rounded-full object-cover shrink-0"
+              />
+              <div>
+                <p class="text-gray-300 mb-4 text-sm leading-relaxed">
+                  Get a fully retina ready site when you build with Startup
+                  Framework.
+                </p>
+                <p
+                  class="text-xs font-bold tracking-widest uppercase text-gray-500"
+                >
+                  Rayhan Curran
+                </p>
+              </div>
+            </div>
+            <!-- Client 2 -->
+            <div
+              class="border border-white/10 p-6 md:p-8 rounded-xl hover:bg-white/5 transition duration-300 flex items-start space-x-6"
+            >
+              <img
+                src="https://randomuser.me/api/portraits/women/44.jpg"
+                alt="User"
+                class="w-16 h-16 rounded-full object-cover shrink-0"
+              />
+              <div>
+                <p class="text-gray-300 mb-4 text-sm leading-relaxed">
+                  As a business targeting high net worth individuals, we were
+                  looking for a slick, cool and minimalistic design.
+                </p>
+                <p
+                  class="text-xs font-bold tracking-widest uppercase text-gray-500"
+                >
+                  Kayley Frame
+                </p>
+              </div>
+            </div>
+            <!-- Client 3 -->
+            <div
+              class="border border-white/10 p-6 md:p-8 rounded-xl hover:bg-white/5 transition duration-300 flex items-start space-x-6"
+            >
+              <img
+                src="https://randomuser.me/api/portraits/women/65.jpg"
+                alt="User"
+                class="w-16 h-16 rounded-full object-cover shrink-0"
+              />
+              <div>
+                <p class="text-gray-300 mb-4 text-sm leading-relaxed">
+                  The most important part of the Startup Framework is the
+                  samples.
+                </p>
+                <p
+                  class="text-xs font-bold tracking-widest uppercase text-gray-500"
+                >
+                  Gene Whitfield
+                </p>
+              </div>
+            </div>
+            <!-- Client 4 -->
+            <div
+              class="border border-white/10 p-6 md:p-8 rounded-xl hover:bg-white/5 transition duration-300 flex items-start space-x-6"
+            >
+              <img
+                src="https://randomuser.me/api/portraits/men/85.jpg"
+                alt="User"
+                class="w-16 h-16 rounded-full object-cover shrink-0"
+              />
+              <div>
+                <p class="text-gray-300 mb-4 text-sm leading-relaxed">
+                  I've built my website with Startup just in one day, and it was
+                  ready-to-go.
+                </p>
+                <p
+                  class="text-xs font-bold tracking-widest uppercase text-gray-500"
+                >
+                  Allan Kim
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 6: LANDSCAPE CTA (Blue Background) -->
+      <section
+        class="slide-page bg-landscape flex items-center justify-center relative"
+      >
+        <div class="absolute inset-0 blue-overlay"></div>
+        <div class="relative z-10 text-center px-4 max-w-3xl">
+          <h2 class="text-4xl md:text-6xl font-bold mb-2">Easy to setup.</h2>
+          <h2 class="text-4xl md:text-6xl font-bold mb-8">Easy to maintain</h2>
+          <p class="text-lg md:text-xl text-gray-200 mb-10 leading-relaxed">
+            Bootstrap is a widely-used, sleek, intuitive and powerful front-end
+            framework for faster and easier web development.
+          </p>
+          <div class="flex items-center justify-center space-x-4">
+            <button
+              class="w-14 h-14 bg-red-500 rounded-full flex items-center justify-center hover:bg-red-600 transition shadow-lg"
+            >
+              <i class="fas fa-play text-white ml-1"></i>
+            </button>
+            <button
+              class="bg-accent-green hover:bg-teal-400 text-white font-bold py-4 px-8 rounded-full transition shadow-lg"
+            >
+              Get Started
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 7: LAST WORKS -->
+      <section
+        class="slide-page bg-deep-purple flex items-center justify-center"
+      >
+        <div class="container mx-auto px-6 py-20">
+          <div class="flex justify-between items-end mb-12">
+            <h2 class="text-4xl font-bold">Last works</h2>
+            <button
+              class="border border-white/30 hover:border-white px-6 py-2 rounded-full text-sm font-medium transition"
+            >
+              View all Works
+            </button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="group cursor-pointer">
+              <div class="overflow-hidden rounded-lg mb-4 h-64 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1555421689-491a97ff2040?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Work"
+                  class="w-full h-full object-cover transition transform group-hover:scale-110 duration-500"
+                />
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1"
+                >
+                  UI Kit
+                </p>
+                <h3 class="text-xl font-medium">Mozart Project</h3>
+              </div>
+            </div>
+            <div class="group cursor-pointer">
+              <div class="overflow-hidden rounded-lg mb-4 h-64 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Work"
+                  class="w-full h-full object-cover transition transform group-hover:scale-110 duration-500"
+                />
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1"
+                >
+                  Framework
+                </p>
+                <h3 class="text-xl font-medium">Startup Framework 2.0</h3>
+              </div>
+            </div>
+            <div class="group cursor-pointer">
+              <div class="overflow-hidden rounded-lg mb-4 h-64 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Work"
+                  class="w-full h-full object-cover transition transform group-hover:scale-110 duration-500"
+                />
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1"
+                >
+                  Photos
+                </p>
+                <h3 class="text-xl font-medium">From the Sky</h3>
+              </div>
+            </div>
+            <div class="group cursor-pointer">
+              <div class="overflow-hidden rounded-lg mb-4 h-64 relative">
+                <img
+                  src="https://images.unsplash.com/photo-1516216628259-2228ba797274?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Work"
+                  class="w-full h-full object-cover transition transform group-hover:scale-110 duration-500"
+                />
+              </div>
+              <div class="text-center">
+                <p
+                  class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-1"
+                >
+                  Pictures
+                </p>
+                <h3 class="text-xl font-medium">Air Forces</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 8: STARTUP CREW -->
+      <section class="slide-page bg-[#2a1785] flex items-center justify-center">
+        <div class="container mx-auto px-6 py-20">
+          <h2 class="text-4xl font-bold mb-6">Startup Crew</h2>
+          <p class="max-w-2xl text-gray-300 mb-16 leading-relaxed">
+            The most important part of the Startup Framework is the samples. The
+            samples form a set of 25 usable pages you can use as is or you can
+            add new blocks from UI Kit.
+          </p>
+
+          <div
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-y-12 gap-x-6"
+          >
+            <div class="flex flex-col items-start">
+              <img
+                src="https://randomuser.me/api/portraits/men/33.jpg"
+                alt="Crew"
+                class="w-20 h-20 rounded-full mb-4"
+              />
+              <h3 class="text-lg font-bold">Leah Salomon</h3>
+              <p class="text-sm text-gray-400 mb-3">UI Designer</p>
+              <div class="flex space-x-4 text-gray-400 text-sm">
+                <a href="#"><i class="fab fa-twitter"></i></a
+                ><a href="#"><i class="fab fa-facebook-f"></i></a
+                ><a href="#"><i class="fab fa-dribbble"></i></a>
+              </div>
+            </div>
+            <div class="flex flex-col items-start">
+              <img
+                src="https://randomuser.me/api/portraits/women/68.jpg"
+                alt="Crew"
+                class="w-20 h-20 rounded-full mb-4"
+              />
+              <h3 class="text-lg font-bold">Colin Timmons</h3>
+              <p class="text-sm text-gray-400 mb-3">UX Designer</p>
+              <div class="flex space-x-4 text-gray-400 text-sm">
+                <a href="#"><i class="fab fa-twitter"></i></a
+                ><a href="#"><i class="fab fa-dribbble"></i></a>
+              </div>
+            </div>
+            <div class="flex flex-col items-start">
+              <img
+                src="https://randomuser.me/api/portraits/men/52.jpg"
+                alt="Crew"
+                class="w-20 h-20 rounded-full mb-4"
+              />
+              <h3 class="text-lg font-bold">Miguel Osborne</h3>
+              <p class="text-sm text-gray-400 mb-3">Front-end Developer</p>
+              <div class="flex space-x-4 text-gray-400 text-sm">
+                <a href="#"><i class="fab fa-skype"></i></a
+                ><a href="#"><i class="fab fa-medium-m"></i></a
+                ><a href="#"><i class="fab fa-git"></i></a>
+              </div>
+            </div>
+            <div class="flex flex-col items-start">
+              <img
+                src="https://randomuser.me/api/portraits/men/11.jpg"
+                alt="Crew"
+                class="w-20 h-20 rounded-full mb-4"
+              />
+              <h3 class="text-lg font-bold">Taylor Simon</h3>
+              <p class="text-sm text-gray-400 mb-3">Product Manager</p>
+              <div class="flex space-x-4 text-gray-400 text-sm">
+                <a href="#"><i class="fab fa-twitter"></i></a
+                ><a href="#"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            <div class="flex flex-col items-start">
+              <img
+                src="https://randomuser.me/api/portraits/men/22.jpg"
+                alt="Crew"
+                class="w-20 h-20 rounded-full mb-4"
+              />
+              <h3 class="text-lg font-bold">Steven MacAlister</h3>
+              <p class="text-sm text-gray-400 mb-3">Copyrighter</p>
+              <div class="flex space-x-4 text-gray-400 text-sm">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 9: CONTACT FORM -->
+      <section
+        class="slide-page bg-door flex items-center justify-center relative"
+      >
+        <div class="absolute inset-0 purple-overlay-strong opacity-95"></div>
+        <div
+          class="relative z-10 container mx-auto px-6 flex flex-col md:flex-row items-center"
+        >
+          <div class="w-full md:w-5/12 mb-12 md:mb-0 text-left md:pr-10">
+            <h2 class="text-4xl font-bold mb-6">Let’s Keep in Touch</h2>
+            <p class="text-gray-300 mb-10 leading-relaxed">
+              We have created a new product that will help designers, developers
+              and companies create websites for their startups quickly and
+              easily.
+            </p>
+            <div class="space-y-4 text-sm font-medium tracking-wide">
+              <div class="flex items-center">
+                <i class="fas fa-phone-alt w-6"></i><span>+1 555 505 5050</span>
+              </div>
+              <div class="flex items-center">
+                <i class="fas fa-envelope w-6"></i
+                ><span>info@designmodo.com</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fas fa-map-marker-alt w-6 mt-1"></i
+                ><span class="max-w-xs">San Francisco, CA560 Bush St</span>
+              </div>
+            </div>
+          </div>
+          <div
+            class="w-full md:w-6/12 bg-white rounded-lg p-8 md:p-10 text-gray-800 ml-auto"
+          >
+            <form class="space-y-6">
+              <div class="flex space-x-4">
+                <div class="w-1/2">
+                  <label
+                    class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500"
+                    >Your Name</label
+                  ><input
+                    type="text"
+                    placeholder="First name"
+                    class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600"
+                  />
+                </div>
+                <div class="w-1/2">
+                  <label
+                    class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500"
+                    >Budget</label
+                  ><select
+                    class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600 bg-white"
+                  >
+                    <option>$500</option>
+                    <option>$1000+</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500"
+                  >Input Field</label
+                ><input
+                  type="email"
+                  placeholder="name@mail.com"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600"
+                />
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-bold uppercase tracking-wider mb-2 text-gray-500"
+                  >Your Message</label
+                ><textarea
+                  rows="4"
+                  placeholder="Message"
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-purple-600"
+                ></textarea>
+              </div>
+              <div class="flex justify-between items-center pt-2">
+                <label class="flex items-center space-x-2 cursor-pointer"
+                  ><input
+                    type="checkbox"
+                    class="form-checkbox text-accent-green rounded focus:ring-0"
+                  /><span class="text-sm text-gray-500"
+                    >Send me a copy</span
+                  ></label
+                >
+                <button
+                  type="submit"
+                  class="bg-accent-green hover:bg-teal-400 text-white font-bold py-3 px-10 rounded-full transition shadow-md"
+                >
+                  Send
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 10: PRICING -->
+      <section
+        class="slide-page bg-[#1a0b58] flex items-center justify-center relative overflow-hidden"
+      >
+        <div
+          class="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-full opacity-30 pointer-events-none"
+        >
+          <div
+            class="absolute top-20 left-1/4 w-96 h-96 bg-red-500 rounded-full mix-blend-screen filter blur-[100px]"
+          ></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10 py-10">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4">Plans & Pricing</h2>
+            <p class="text-gray-300">
+              Startup Framework is free forever — you only pay for<br />custom
+              domain hosting or to export your site.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+            <!-- Starter -->
+            <div
+              class="border border-white/20 rounded-xl p-6 flex flex-col hover:border-white/40 transition"
+            >
+              <h3 class="text-lg font-medium mb-4">Starter</h3>
+              <div class="text-4xl font-bold mb-6">
+                9.99 <span class="text-sm align-top">$</span>
+              </div>
+              <ul class="space-y-2 mb-8 text-xs text-gray-300 flex-grow">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 2 GB of space
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 14 days of
+                  backups
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Social
+                  integrations
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Client
+                  billing
+                </li>
+                <li class="text-gray-600 pl-5">Remote access</li>
+                <li class="text-gray-600 pl-5">Custom domain</li>
+                <li class="text-gray-600 pl-5">24 hours support</li>
+                <li class="text-gray-600 pl-5">Admin tools</li>
+                <li class="text-gray-600 pl-5">Collaboration tools</li>
+                <li class="text-gray-600 pl-5">User management</li>
+              </ul>
+              <button
+                class="w-full border border-white/30 hover:bg-white hover:text-deep-purple py-3 rounded-full transition font-medium text-sm"
+              >
+                Get Started
+              </button>
+            </div>
+            <!-- Professional -->
+            <div
+              class="border border-white/20 rounded-xl p-6 flex flex-col bg-white/5 transform md:scale-105 shadow-2xl relative"
+            >
+              <h3 class="text-lg font-medium mb-4">Professional</h3>
+              <div class="text-4xl font-bold mb-6">
+                19.99 <span class="text-sm align-top">$</span>
+              </div>
+              <ul class="space-y-2 mb-8 text-xs text-gray-300 flex-grow">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 2 GB of space
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 14 days of
+                  backups
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Social
+                  integrations
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Client
+                  billing
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Remote access
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Custom domain
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 24 hours
+                  support
+                </li>
+                <li class="text-gray-600 pl-5">Admin tools</li>
+                <li class="text-gray-600 pl-5">Collaboration tools</li>
+                <li class="text-gray-600 pl-5">User management</li>
+              </ul>
+              <button
+                class="w-full bg-accent-pink hover:bg-pink-600 text-white py-3 rounded-full transition font-medium shadow-lg border border-transparent text-sm"
+              >
+                Get Started
+              </button>
+            </div>
+            <!-- Team -->
+            <div
+              class="border border-white/20 rounded-xl p-6 flex flex-col hover:border-white/40 transition"
+            >
+              <h3 class="text-lg font-medium mb-4">Team</h3>
+              <div class="text-4xl font-bold mb-6">
+                49.99 <span class="text-sm align-top">$</span>
+              </div>
+              <ul class="space-y-2 mb-8 text-xs text-gray-300 flex-grow">
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 2 GB of space
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 14 days of
+                  backups
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Social
+                  integrations
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Client
+                  billing
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Remote access
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Custom domain
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> 24 hours
+                  support
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Admin tools
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> Collaboration
+                  tools
+                </li>
+                <li class="flex items-center">
+                  <i class="fas fa-check text-green-400 mr-2"></i> User
+                  management
+                </li>
+              </ul>
+              <button
+                class="w-full border border-white/30 hover:bg-white hover:text-deep-purple py-3 rounded-full transition font-medium text-sm"
+              >
+                Get Started
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 11: FOOTER -->
+      <section
+        class="slide-page bg-[#2F1893] text-white flex items-center justify-center"
+      >
+        <div class="container mx-auto px-6 max-w-6xl">
+          <div
+            class="flex flex-col md:flex-row justify-between items-center mb-8"
+          >
+            <h3 class="text-2xl font-bold mb-4 md:mb-0">Startup 3</h3>
+            <div
+              class="flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:space-x-8 text-sm"
+            >
+              <a href="#" class="text-gray-300 hover:text-white transition"
+                >Privacy Policy</a
+              >
+              <a href="#" class="text-gray-300 hover:text-white transition"
+                >Terms</a
+              >
+              <div class="flex space-x-6">
+                <a href="#" class="text-white hover:text-gray-300 transition"
+                  ><i class="fab fa-twitter"></i
+                ></a>
+                <a href="#" class="text-white hover:text-gray-300 transition"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="#" class="text-white hover:text-gray-300 transition"
+                  ><i class="fab fa-google-plus-g"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+          <div class="w-full h-px bg-white/20 mb-8"></div>
+          <div
+            class="flex flex-col md:flex-row justify-between items-center text-sm"
+          >
+            <div class="flex space-x-6 md:space-x-8 mb-4 md:mb-0 text-gray-300">
+              <a href="#" class="hover:text-white transition">Tour</a>
+              <a href="#" class="hover:text-white transition">Features</a>
+              <a href="#" class="hover:text-white transition">Pricing Plans</a>
+              <a href="#" class="hover:text-white transition">Our Works</a>
+              <a href="#" class="hover:text-white transition">Brands</a>
+              <a href="#" class="hover:text-white transition">Contacts</a>
+            </div>
+            <div class="text-gray-400">
+              &copy; 2017 Designmodo. All rights reserved.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+      const slider = document.getElementById("slider-container");
+      const mainNav = document.getElementById("main-nav");
+      const totalPages = 11;
+      let currentPage = 0;
+
+      // Function to update the menu visibility and slide position
+      function goToSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= totalPages) index = totalPages - 1;
+        currentPage = index;
+
+        // Slide translation
+        slider.style.transform = `translateX(-${index * 100}vw)`;
+
+        // --- NEW: Conditional Menu Visibility ---
+        if (currentPage === 0) {
+          // Show navigation bar and desktop menu on the Home slide
+          mainNav.classList.remove(
+            "menu-hidden",
+            "opacity-0",
+            "pointer-events-none"
+          );
+          mainNav.classList.add("opacity-100", "pointer-events-auto");
+        } else {
+          // Hide navigation bar and desktop menu on all other slides
+          mainNav.classList.add(
+            "menu-hidden",
+            "opacity-0",
+            "pointer-events-none"
+          );
+          mainNav.classList.remove("opacity-100", "pointer-events-auto");
+        }
+      }
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      function toggleMobileMenu() {
+        const isMenuOpen = mobileMenu.classList.toggle("translate-x-full");
+        mobileMenu.classList.toggle("opacity-0");
+        mobileMenu.classList.toggle("pointer-events-none");
+        mobileMenu.classList.toggle("translate-x-0", !isMenuOpen);
+        mobileMenu.classList.toggle("opacity-100", !isMenuOpen);
+        mobileMenu.classList.toggle("pointer-events-auto", !isMenuOpen);
+
+        mobileMenuBtn.innerHTML = mobileMenu.classList.contains("translate-x-0")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      }
+
+      mobileMenuBtn.addEventListener("click", toggleMobileMenu);
+
+      // Keyboard Navigation (Optional enhancement for user experience)
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") goToSlide(currentPage + 1);
+        if (e.key === "ArrowLeft") goToSlide(currentPage - 1);
+      });
+
+      // Initialize on page load to ensure menu visibility is correct for Page 1
+      window.onload = () => {
+        // Ensure the initial state is Page 0 with the menu visible
+        goToSlide(0);
+      };
+    </script>
+  </body>
+</html>
